@@ -1,0 +1,86 @@
+/* ---- Show / Hide password ----
+   Written defensively: the eye button is always on top, always visible,
+   and cannot be hidden by other button/input styles on the page. */
+.pw-wrap { position: relative; display: block; width: 100%; }
+.pw-wrap input.pw-input { padding-right: 92px; width: 100%; }
+.pw-wrap button.pw-toggle {
+  position: absolute; z-index: 3; right: 6px; top: 50%; transform: translateY(-50%);
+  min-width: 40px; height: 40px; min-height: 0; margin: 0; padding: 0 10px; gap: 6px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; letter-spacing: .2px; line-height: 1;
+  border: 1px solid rgba(255, 255, 255, .18); border-radius: 10px;
+  background: rgba(124, 92, 255, .22); color: #fff; opacity: 1; visibility: visible;
+  cursor: pointer; transition: background .2s, border-color .2s;
+}
+.pw-wrap button.pw-toggle:hover { background: rgba(34, 211, 238, .22); border-color: rgba(34, 211, 238, .6); }
+.pw-wrap button.pw-toggle[aria-pressed="true"] { background: rgba(34, 211, 238, .28); }
+.pw-wrap button.pw-toggle:focus-visible { outline: 2px solid var(--a2); outline-offset: 2px; }
+.pw-wrap button.pw-toggle svg { display: block; pointer-events: none; flex: none; }
+.pw-wrap button.pw-toggle .pw-toggle-text { pointer-events: none; }
+@media (max-width: 380px) { .pw-wrap button.pw-toggle .pw-toggle-text { display: none; } .pw-wrap input.pw-input { padding-right: 56px; } }
+/* Edge / IE draw their own eye icon inside password fields: hide it so there is only one. */
+.pw-input::-ms-reveal, .pw-input::-ms-clear { display: none; }
+.pw-caps { margin: 8px 0 0; font-size: 12px; color: #ffd98a; }
+.pw-strength { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 12px; color: var(--faint); }
+.pw-strength-bars { display: flex; gap: 5px; flex: 1; max-width: 200px; }
+.pw-strength-bars i { flex: 1; height: 5px; border-radius: 4px; background: rgba(255, 255, 255, .12); transition: background .25s; }
+.pw-strength[data-score="1"] .pw-strength-bars i.on { background: #fb7185; }
+.pw-strength[data-score="2"] .pw-strength-bars i.on { background: #fbbf24; }
+.pw-strength[data-score="3"] .pw-strength-bars i.on { background: #34d399; }
+.pw-strength[data-score="4"] .pw-strength-bars i.on { background: #22d3ee; }
+
+/* ---- shared small pieces ---- */
+.x-terms { font-size: 12px; color: var(--faint); margin: 18px 0 0; line-height: 1.6; }
+.x-terms a, .x-legal a, .x-link { color: var(--a2); text-decoration: underline; }
+.x-muted { color: var(--faint); font-size: 13px; line-height: 1.7; }
+.x-center { text-align: center; }
+.x-narrow { max-width: 720px; }
+.x-gap { margin-top: 22px; }
+.x-ok { margin: 18px 0 0; padding: 14px 16px; border-radius: 14px; background: rgba(52, 211, 153, .1); border: 1px solid rgba(52, 211, 153, .35); color: #7ff0c3; font-size: 13px; }
+.x-check { display: flex; gap: 10px; align-items: flex-start; margin-top: 18px; font-size: 13px; color: #c3caf0; cursor: pointer; }
+.x-check input { margin-top: 3px; }
+.x-danger { border-color: rgba(251, 113, 133, .35); }
+.x-danger-btn { background: linear-gradient(115deg, #e11d48, #fb7185); box-shadow: 0 10px 30px rgba(225, 29, 72, .35); }
+
+/* ---- usage bars (Settings) ---- */
+.x-usage-row { margin-top: 18px; }
+.x-usage-top { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: #dbe0ff; }
+
+/* ---- legal pages ---- */
+.x-legal .ra-card h3 { margin-top: 28px; }
+.x-legal .ra-card ul { padding-left: 20px; line-height: 1.75; color: #cdd3f5; }
+.x-legal .ra-card p { color: #cdd3f5; line-height: 1.75; }
+footer .x-footer-links { display: inline-flex; gap: 16px; }
+footer .x-footer-links a { color: var(--faint); font-size: 13px; }
+footer .x-footer-links a:hover { color: var(--a2); }
+
+/* ---- admin dashboard ---- */
+.x-stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 28px 0 18px; }
+.x-stat { padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--glass); display: grid; gap: 4px; }
+.x-stat b { font: 800 26px var(--font-display); color: #fff; }
+.x-stat span { font-size: 12px; color: var(--faint); }
+.x-two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+.x-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 18px; }
+.x-chart-top { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: #dbe0ff; }
+.x-chart-top span { color: var(--faint); }
+.x-bars { display: flex; align-items: flex-end; gap: 5px; height: 110px; margin-top: 18px; }
+.x-bar-col { flex: 1; height: 100%; display: flex; align-items: flex-end; }
+.x-bar-col i { display: block; width: 100%; border-radius: 5px 5px 2px 2px; background: linear-gradient(180deg, var(--a2), var(--a1)); }
+.x-plain-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.x-plain-list li { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: #cdd3f5; }
+.x-plain-list b { color: #fff; }
+.x-table-wrap { overflow-x: auto; margin-top: 16px; }
+.x-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.x-table th { text-align: left; color: var(--faint); font-weight: 700; padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.x-table td { padding: 12px; border-bottom: 1px solid rgba(255, 255, 255, .06); color: #dbe0ff; vertical-align: middle; }
+.x-tag { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; background: var(--glass); border: 1px solid var(--line); }
+.x-tag-ok { color: #7ff0c3; border-color: rgba(52, 211, 153, .35); background: rgba(52, 211, 153, .1); }
+.x-tag-bad { color: #ffb3bf; border-color: rgba(251, 113, 133, .35); background: rgba(251, 113, 133, .1); }
+.x-tag-warn { color: #ffd98a; border-color: rgba(251, 191, 36, .35); background: rgba(251, 191, 36, .1); }
+.x-small { padding: 7px 14px; font-size: 12px; min-height: 0; }
+.x-pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+
+@media (max-width: 860px) {
+  .x-stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .x-two, .x-three { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,15 @@
+
+{
+  "name": "prepmate-ai",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "backend": "cd backend && venv\\Scripts\\python.exe -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload",
+    "backend:unix": "cd backend && venv/bin/python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload",
+    "frontend": "cd frontend && npm run dev -- --host 0.0.0.0",
+    "dev": "concurrently -k -n BACKEND,FRONTEND \"npm run backend\" \"npm run frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

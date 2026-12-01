@@ -1,0 +1,52 @@
+/* V11 - responsive fixes for every screen size (loaded last; look stays the same) */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+img, svg, video, canvas { max-width: 100%; }
+
+/* Grid columns must be allowed to shrink, otherwise the 3D scene (440px) pushes the text off-screen on phones */
+.hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
+.hero > * { min-width: 0; }
+@media (max-width: 980px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+}
+.hero-copy, .hero h1, .hero-description { overflow-wrap: break-word; }
+.ra-card, .mi-question-card, .hist-item, .phase-card { overflow-wrap: anywhere; }
+
+/* Small phones */
+@media (max-width: 480px) {
+  .hero h1 { font-size: clamp(34px, 11vw, 46px); letter-spacing: -1.5px; }
+  .hero-actions .button { flex: 1 1 auto; justify-content: center; text-align: center; }
+  .section-heading h2, .features-section h2, .ra-section > h2 { overflow-wrap: break-word; }
+}
+@media (max-width: 400px) {
+  .pm-bar { padding: 0 8px 0 12px; gap: 8px; }
+  .pm-bar .brand { min-width: 0; font-size: 16px; gap: 8px; }
+  .pm-bar .brand .brand-mark { width: 34px; height: 34px; flex: none; }
+  .pm-right { gap: 6px; }
+  .pm-login { padding: 9px 11px; font-size: 12px; white-space: nowrap; }
+  .pm-burger { width: 40px; height: 40px; }
+}
+@media (max-width: 340px) {
+  .pm-bar .brand { font-size: 14px; }
+  .pm-bar .brand i { display: none; }
+  .pm-login { padding: 8px 9px; font-size: 11.5px; }
+  .tools-section, .features-section, .ra-section { padding-left: 12px; padding-right: 12px; }
+}
+
+/* iOS Safari zooms the page when a field with text under 16px gets focus */
+@media (pointer: coarse) {
+  input, select, textarea { font-size: 16px; }
+}
+
+/* Short landscape phones: do not force tall hero */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero { min-height: 0; padding-top: 24px; }
+  .scene { height: 360px; }
+}
+
+/* Very large monitors: keep content centred and readable */
+@media (min-width: 1800px) {
+  .pm-nav { width: min(1360px, calc(100% - 24px)); }
+}
+
+/* Hero 3D scene: its single grid track must follow the screen width so the scene stays centred (it was shifted right on phones) */
+.scene { grid-template-columns: minmax(0, 1fr); justify-items: center; overflow: visible; }

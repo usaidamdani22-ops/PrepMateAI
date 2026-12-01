@@ -1,0 +1,122 @@
+/* V15 - responsive fixes (loaded last).
+   Root cause of the "Privacy page sits in the corner" bug: theme.css turns EVERY .ra-section into a 2-column
+   grid (form on the left, result on the right). Single-column pages (Privacy, Terms, Contact, Settings,
+   login-needed, errors) were dropped into that grid, so their card ended up squeezed into one column. */
+
+/* ---------- single-column pages ---------- */
+.site-shell .ra-section.x-narrow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  width: 100%;
+  max-width: 780px;
+  margin-inline: auto;
+}
+.site-shell .ra-section.x-narrow > * { grid-column: 1 / -1; min-width: 0; }
+.site-shell .ra-section.x-narrow > .ra-card,
+.site-shell .ra-section.x-narrow > form.ra-card { position: static; }
+.site-shell .ra-section.x-narrow > .eyebrow,
+.site-shell .ra-section.x-narrow > h2 { text-align: center; }
+.site-shell .ra-section.x-narrow > h2 { margin-bottom: 0; }
+.site-shell .ra-section.x-narrow > .x-muted { margin: 0; }
+.site-shell .ra-section.x-narrow > h2::after { margin-inline: auto; }
+.x-legal .ra-card { overflow-wrap: anywhere; }
+.x-legal .ra-card ul { margin: 8px 0; }
+.x-legal .ra-card li + li { margin-top: 6px; }
+.x-legal .ra-card h3:first-of-type { margin-top: 24px; }
+
+/* ---------- Contact page ---------- */
+.site-shell .ra-section.x-contact { max-width: 920px; }
+.x-contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.x-contact .x-contact-card,
+.x-contact .x-contact-card:hover { text-decoration: none; }
+.x-contact-card {
+  display: grid; gap: 6px; justify-items: center; text-align: center; padding: 28px 18px;
+  color: #fff; cursor: pointer; transition: transform .25s, border-color .25s, box-shadow .25s;
+}
+.x-contact-card:hover { transform: translateY(-4px); border-color: rgba(34, 211, 238, .55); }
+.x-contact-card b { font: 800 18px var(--font-display); }
+.x-contact-card > span:not(.x-contact-ico) { color: #dbe0ff; font-size: 15px; font-weight: 600; }
+.x-contact-card small { color: var(--faint); font-size: 12px; }
+.x-contact-card .x-break { overflow-wrap: anywhere; word-break: break-word; }
+.x-contact-ico {
+  width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; font-size: 26px; margin-bottom: 6px;
+  background: rgba(124, 92, 255, .22); border: 1px solid rgba(255, 255, 255, .14);
+}
+.x-contact-ico.wa { background: rgba(37, 211, 102, .2); border-color: rgba(37, 211, 102, .5); }
+.x-contact-ico.call { background: rgba(34, 211, 238, .18); border-color: rgba(34, 211, 238, .45); }
+.x-contact-ico.mail { background: rgba(255, 92, 168, .18); border-color: rgba(255, 92, 168, .45); }
+
+/* ---------- Footer ---------- */
+footer { flex-wrap: wrap; gap: 14px 28px; }
+footer .x-footer-links { display: inline-flex; flex-wrap: wrap; gap: 4px 18px; }
+footer .x-footer-links a,
+footer .x-footer-contact a { display: inline-flex; align-items: center; min-height: 36px; color: var(--muted); font-size: 13px; transition: color .2s; }
+footer .x-footer-links a:hover,
+footer .x-footer-contact a:hover { color: var(--a2); }
+footer .x-footer-contact {
+  flex: 1 1 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 26px;
+  padding-top: 14px; border-top: 1px solid var(--line);
+}
+footer .x-footer-contact a { overflow-wrap: anywhere; }
+footer { padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)); }
+
+/* ---------- general safety nets ---------- */
+body { overflow-x: clip; }
+.ra-section, .hist-page, .adm-wrap { overflow-wrap: anywhere; }
+.ra-card pre, .ra-card code { white-space: pre-wrap; word-break: break-word; }
+table { max-width: 100%; }
+
+/* ---------- tablets ---------- */
+@media (max-width: 860px) {
+  .x-contact-grid { grid-template-columns: minmax(0, 1fr); max-width: 460px; width: 100%; margin-inline: auto; }
+  .x-contact-card { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "ico b" "ico s" "ico sm"; justify-items: start; text-align: left; column-gap: 16px; padding: 18px; }
+  .x-contact-card .x-contact-ico { grid-area: ico; align-self: center; margin: 0; }
+  .x-contact-card b { grid-area: b; }
+  .x-contact-card > span:not(.x-contact-ico) { grid-area: s; }
+  .x-contact-card small { grid-area: sm; }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 720px) {
+  .site-shell .ra-section.x-narrow { padding: 28px 14px 56px; gap: 18px; }
+  .site-shell .ra-section.x-narrow > h2 { font-size: clamp(1.9rem, 9vw, 2.4rem); }
+  .x-legal .ra-card { padding: 20px 18px; }
+  .x-legal .ra-card ul { padding-left: 18px; }
+  footer { flex-direction: column; align-items: flex-start; text-align: left; padding: 24px 18px calc(32px + env(safe-area-inset-bottom, 0px)); }
+  footer .x-footer-contact { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0; width: 100%; }
+  footer .x-footer-links a, footer .x-footer-contact a { min-height: 44px; font-size: 14px; }
+  .site-shell .ra-section, .site-shell .hist-page { padding-left: 14px; padding-right: 14px; }
+}
+@media (max-width: 380px) {
+  .site-shell .ra-section.x-narrow { padding-left: 10px; padding-right: 10px; }
+  .x-legal .ra-card { padding: 16px 14px; }
+}
+
+/* ---------- Contact in the navbar ---------- */
+.pm-links { flex-wrap: nowrap; }
+@media (min-width: 981px) and (max-width: 1120px) {
+  .pm-link { padding-inline: 10px; font-size: 13px; }
+}
+
+/* ---------- Floating WhatsApp / chat button ---------- */
+.cfab {
+  position: fixed; z-index: 40; right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: max(18px, calc(env(safe-area-inset-bottom, 0px) + 12px));
+  display: inline-flex; align-items: center; gap: 0; height: 56px; min-width: 56px; padding: 0 15px;
+  border-radius: 999px; color: #fff; text-decoration: none; cursor: pointer;
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  box-shadow: 0 12px 30px rgba(18, 140, 126, .45), 0 0 0 1px rgba(255, 255, 255, .18) inset;
+  transition: transform .25s, box-shadow .25s, gap .25s, padding .25s;
+}
+.cfab svg { flex: none; }
+.cfab-label { max-width: 0; overflow: hidden; white-space: nowrap; font-weight: 700; font-size: 14px; transition: max-width .3s ease; }
+.cfab:hover, .cfab:focus-visible { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(18, 140, 126, .6); gap: 10px; padding: 0 20px 0 16px; }
+.cfab:hover .cfab-label, .cfab:focus-visible .cfab-label { max-width: 140px; }
+.cfab::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid rgba(37, 211, 102, .65); animation: cfabPulse 2.6s ease-out infinite; pointer-events: none; }
+@keyframes cfabPulse { 0% { transform: scale(1); opacity: .8; } 70%, 100% { transform: scale(1.35); opacity: 0; } }
+html.lite .cfab::after, html.ultra .cfab::after { animation: none; display: none; }
+@media (prefers-reduced-motion: reduce) { .cfab::after { animation: none; display: none; } }
+@media (max-width: 720px) {
+  .cfab { height: 52px; min-width: 52px; padding: 0 13px; right: max(12px, env(safe-area-inset-right, 0px)); }
+}

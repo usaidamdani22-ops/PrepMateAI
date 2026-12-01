@@ -1,0 +1,148 @@
+/* PrepMate AI - V4 theme layer (loads after App.css) */
+:root{--a1:#8b6cff;--a2:#2de2e6;--a3:#ff4d9d;--bg:#060816;--card:rgba(18,22,48,.62);--edge:rgba(160,150,255,.2);--r:22px}
+
+/* ---------- Background depth ---------- */
+.site-shell{perspective:1400px}
+.aurora i{opacity:.55}
+.grid-floor{opacity:.5}
+
+/* ---------- Navbar: tool tabs ---------- */
+.site-shell .navbar{backdrop-filter:blur(14px);background:rgba(8,10,28,.55);border:1px solid var(--edge);border-radius:999px;box-shadow:0 12px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)}
+.site-shell .navbar nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.site-shell .navbar nav a{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;font-weight:600;font-size:.92rem;color:var(--muted);transition:.25s}
+.site-shell .navbar nav a span{font-size:.95rem}
+.site-shell .navbar nav a:hover{color:#fff;background:rgba(255,255,255,.07);transform:translateY(-1px)}
+.site-shell .navbar nav a.on{color:#fff;background:linear-gradient(135deg,rgba(139,108,255,.55),rgba(45,226,230,.3));box-shadow:0 6px 22px rgba(139,108,255,.4),inset 0 1px 0 rgba(255,255,255,.25)}
+.site-shell .nav-cta{background:linear-gradient(135deg,var(--a1),var(--a3));border-radius:999px;box-shadow:0 8px 28px rgba(255,77,157,.35)}
+
+/* ---------- Page transition (3D flip-in) ---------- */
+.page{animation:pageIn .7s cubic-bezier(.2,.8,.2,1) both;transform-origin:50% 0}
+@keyframes pageIn{from{opacity:0;transform:translateY(34px) rotateX(10deg) scale(.97)}to{opacity:1;transform:none}}
+
+/* ---------- Tool pages: compact two-column workspace ---------- */
+.site-shell .ra-section{max-width:1240px;margin:0 auto;padding:130px 24px 70px;display:grid;grid-template-columns:minmax(340px,440px) minmax(0,1fr);gap:26px;align-items:start}
+.site-shell .ra-section>*{min-width:0}
+.site-shell .ra-section>.eyebrow,.site-shell .ra-section>h2,.site-shell .ra-section>.mi-intro{grid-column:1/-1;margin:0}
+.site-shell .ra-section>h2{font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.08;margin-top:-10px}
+.site-shell .ra-section>.mi-intro{max-width:760px;margin-bottom:6px}
+.site-shell .ra-section>.ra-card:first-of-type,.site-shell .ra-section>form.ra-card{position:sticky;top:104px}
+.site-shell .ra-section>.mi-results{grid-column:2;display:grid;gap:18px}
+.site-shell .ra-section>.ra-result{grid-column:2;grid-row:4}
+.site-shell #mock-interview{grid-template-columns:minmax(0,860px);justify-content:center}
+.site-shell #mock-interview>*{grid-column:1!important;position:static!important}
+.site-shell #mock-interview .mi-results{display:block}
+.site-shell #mock-interview .mi-results>*{margin-bottom:18px}
+
+/* ---------- Glass cards with moving edge light ---------- */
+.site-shell .ra-card{background:rgba(18,22,48,.78);border:1px solid var(--edge);border-radius:var(--r);box-shadow:0 24px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.09);position:relative;overflow:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .3s}
+.site-shell .ra-card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ang,0deg),transparent 0 70%,var(--a2),var(--a1),transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.55;pointer-events:none}
+.site-shell .ra-card:hover::before{animation:spin 9s linear infinite}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--ang:360deg}}
+.site-shell .ra-card:hover{border-color:rgba(139,108,255,.5)}
+.site-shell .mi-results .ra-card,.site-shell .mi-results>.ra-card{animation:cardIn .6s cubic-bezier(.2,.8,.2,1) both}
+.site-shell .mi-results>*:nth-child(2){animation-delay:.08s}.site-shell .mi-results>*:nth-child(3){animation-delay:.16s}.site-shell .mi-results>*:nth-child(4){animation-delay:.24s}
+@keyframes cardIn{from{opacity:0;transform:translateY(26px) rotateX(8deg)}to{opacity:1;transform:none}}
+
+/* ---------- Inputs & buttons ---------- */
+.site-shell .ra-input,.site-shell .mi-textarea{background:rgba(5,7,22,.6);border:1px solid var(--edge);border-radius:14px;transition:.25s}
+.site-shell .ra-input:focus,.site-shell .mi-textarea:focus{border-color:var(--a2);box-shadow:0 0 0 4px rgba(45,226,230,.14),0 10px 30px rgba(45,226,230,.12);outline:none}
+.site-shell .ra-button{position:relative;overflow:hidden;width:100%;border:0;border-radius:16px;padding:16px 22px;font-weight:700;color:#fff;cursor:pointer;background:linear-gradient(120deg,var(--a1),var(--a3) 55%,var(--a2));background-size:200% 100%;box-shadow:0 14px 36px rgba(139,108,255,.45),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .25s,background-position .6s,box-shadow .25s}
+.site-shell .ra-button:hover:not(:disabled){transform:translateY(-3px) scale(1.01);background-position:100% 0;box-shadow:0 20px 46px rgba(255,77,157,.45)}
+.site-shell .ra-button:active:not(:disabled){transform:translateY(0) scale(.98)}
+.site-shell .ra-button::after{content:"";position:absolute;top:0;left:0;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:translateX(-155%) skewX(-20deg);animation:shine 3.4s ease-in-out infinite;will-change:transform}
+@keyframes shine{0%,60%{transform:translateX(-155%) skewX(-20deg)}100%{transform:translateX(311%) skewX(-20deg)}}
+.site-shell .ra-button:disabled{opacity:.6;cursor:wait}
+.ghost-btn{border:1px solid var(--edge);background:rgba(255,255,255,.05);color:var(--ink);border-radius:12px;padding:11px 18px;font-weight:600;cursor:pointer;transition:.25s}
+.ghost-btn:hover:not(:disabled){background:rgba(139,108,255,.25);transform:translateY(-2px)}
+.ghost-btn:disabled{opacity:.35;cursor:not-allowed}
+
+/* ---------- Interview: question dots + pager ---------- */
+.q-dots{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.q-dot{width:38px;height:38px;border-radius:12px;border:1px solid var(--edge);background:rgba(255,255,255,.04);color:var(--muted);font-weight:700;cursor:pointer;transition:.25s}
+.q-dot:hover{transform:translateY(-3px) rotateX(18deg);border-color:var(--a2)}
+.q-dot.done{background:rgba(52,211,153,.16);border-color:rgba(52,211,153,.5);color:#6ee7b7}
+.q-dot.on{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;border-color:transparent;box-shadow:0 8px 24px rgba(139,108,255,.55);transform:translateY(-3px) scale(1.08)}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px;color:var(--muted);font-weight:600}
+.site-shell .mi-question-card,.site-shell .mi-result-card{animation:qIn .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes qIn{from{opacity:0;transform:translateX(40px) rotateY(-8deg)}to{opacity:1;transform:none}}
+.site-shell .mi-sticky-summary{position:static}
+
+/* ---------- Home: 3D tool cards ---------- */
+.site-shell .tool-grid{perspective:1200px;gap:22px}
+.site-shell .tool-card{background:var(--card);border:1px solid var(--edge);border-radius:26px;transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s}
+.site-shell .tool-card:hover{border-color:var(--a2);box-shadow:0 30px 80px rgba(45,226,230,.18),0 0 0 1px rgba(139,108,255,.4)}
+.site-shell .tool-icon{transform:translateZ(46px);font-size:2.2rem;filter:drop-shadow(0 12px 18px rgba(139,108,255,.55));animation:bob 4s ease-in-out infinite}
+.site-shell .tool-card h3{transform:translateZ(28px)}
+@keyframes bob{50%{translate:0 -7px}}
+.site-shell .hero h1{background:linear-gradient(180deg,#fff,#b9b4ff 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.site-shell .hero h1 .rotator-word{-webkit-text-fill-color:transparent;background:linear-gradient(100deg,var(--a2),var(--a1),var(--a3));-webkit-background-clip:text;background-clip:text}
+
+/* ---------- Result polish ---------- */
+.site-shell .score-ring{filter:drop-shadow(0 0 26px rgba(139,108,255,.55))}
+.site-shell .ra-chip{border-radius:999px;transition:.2s}.site-shell .ra-chip:hover{transform:translateY(-3px) scale(1.05)}
+.site-shell .phase-card{transform-style:preserve-3d}
+.site-shell .phase-card:hover{transform:translateY(-4px) rotateX(2deg)}
+
+/* ---------- Responsive ---------- */
+@media(max-width:1000px){
+ .site-shell .ra-section{grid-template-columns:minmax(0,1fr);padding-top:120px}
+ .site-shell .ra-section>.mi-results,.site-shell .ra-section>.ra-result{grid-column:1;grid-row:auto}
+ .site-shell .ra-section>.ra-card:first-of-type,.site-shell .ra-section>form.ra-card{position:static}
+ .site-shell .navbar{border-radius:26px;flex-wrap:wrap;justify-content:center;gap:8px}
+ .site-shell .navbar nav a{padding:8px 11px;font-size:.84rem}
+}
+@media(prefers-reduced-motion:reduce){.page,.ra-card,.ra-card::before,.ra-button::after,.tool-icon,.q-dot,.mi-question-card,.mi-result-card{animation:none!important;transition:none!important}}
+
+/* ---------- Interview History ---------- */
+.hist-page{max-width:1000px;margin:0 auto;padding:130px 24px 80px;display:grid;gap:20px}
+.hist-page>h2{font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.08;margin:-6px 0 4px}
+.hist-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.hist-stat{padding:20px;border-radius:20px;background:rgba(18,22,48,.78);border:1px solid var(--edge);display:grid;gap:4px;transition:transform .35s,border-color .3s;animation:cardIn .6s both}
+.hist-stat:hover{transform:translateY(-5px) rotateX(6deg);border-color:var(--a2)}
+.hist-stat b{font-family:var(--font-display);font-size:2rem;background:linear-gradient(120deg,#fff,var(--a2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hist-stat.ok b{background:linear-gradient(120deg,#fff,#34d399);-webkit-background-clip:text;background-clip:text}
+.hist-stat.warn b{background:linear-gradient(120deg,#fff,#fbbf24);-webkit-background-clip:text;background-clip:text}
+.hist-stat span{color:var(--muted);font-size:.85rem;font-weight:600}
+.hist-trend{padding:20px;border-radius:22px;background:var(--card);border:1px solid var(--edge)}
+.hist-trend-top{display:flex;justify-content:space-between;color:var(--muted);margin-bottom:8px;font-size:.9rem}
+.hist-trend svg{width:100%;height:120px;display:block}
+.hist-banner{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;border-radius:16px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.4)}
+.hist-toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hist-tabs{display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--edge)}
+.hist-tabs button{border:0;background:transparent;color:var(--muted);padding:9px 16px;border-radius:999px;font-weight:700;cursor:pointer;transition:.25s}
+.hist-tabs button i{font-style:normal;margin-left:4px;opacity:.7}
+.hist-tabs button.on{color:#fff;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 6px 20px rgba(139,108,255,.45)}
+.hist-search{flex:1;min-width:180px;margin:0!important}
+.hist-sort{width:auto;margin:0!important}
+.hist-list{display:grid;gap:16px}
+.hist-item{padding:22px}
+.hist-item.is-open{border-color:rgba(251,191,36,.35)}
+.hist-item:hover{transform:translateY(-4px) rotateX(1.5deg)}
+.hist-item-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.hist-item h3{margin:0 0 4px}
+.status-badge{padding:6px 14px;border-radius:999px;font-size:.78rem;font-weight:800;white-space:nowrap}
+.status-badge.ok{background:rgba(52,211,153,.15);color:#6ee7b7;border:1px solid rgba(52,211,153,.45)}
+.status-badge.warn{background:rgba(251,191,36,.13);color:#fcd34d;border:1px solid rgba(251,191,36,.45)}
+.hist-progress{display:grid;gap:8px;margin:16px 0;color:var(--muted);font-size:.88rem}
+.hist-snippet{color:var(--muted);margin:0 0 14px}
+.hist-actions{display:flex;gap:10px;flex-wrap:wrap}
+.hist-actions .ra-button{width:auto;flex:1;min-width:190px}
+.ghost-btn.danger:hover:not(:disabled){background:rgba(251,113,133,.25);border-color:#fb7185}
+.hist-report{display:grid;gap:18px}
+.hist-q summary{display:flex;justify-content:space-between;gap:14px;cursor:pointer;font-weight:600;list-style:none}
+.save-exit{width:100%;margin-top:12px}
+
+/* ---------- Mobile navbar fix ----------
+   App.css hides the links under 720px, but the rules above are more specific and showed them
+   again inside a bar with a fixed 68px height, so the links spilled over the page. */
+@media(max-width:1000px){
+ .site-shell .navbar{height:auto;min-height:60px;padding-top:10px;padding-bottom:10px}
+}
+@media(max-width:720px){
+ .site-shell .navbar{position:relative!important;top:0;margin-top:10px;padding:10px 14px;row-gap:8px}
+ .site-shell .navbar nav{order:3;width:100%;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+ .site-shell .navbar nav::-webkit-scrollbar{display:none}
+ .site-shell .navbar nav a{flex:none;white-space:nowrap}
+ .site-shell .ra-section,.site-shell .hist-page{padding-top:36px}
+}

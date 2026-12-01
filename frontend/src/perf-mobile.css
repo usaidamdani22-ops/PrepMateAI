@@ -1,0 +1,46 @@
+/* V10 - extra smoothness for phones / touch devices / small screens (look stays the same) */
+@media (pointer: coarse), (max-width: 980px) {
+  .noise, .spotlight { display: none !important; }
+
+  /* big blurred / blended layers are the most expensive things on a phone GPU */
+  .navbar, .site-shell .navbar { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(10, 13, 30, .92); }
+  /* V14: the REAL navbar is .pm-nav (the rule above only covered the old .navbar). A sticky blur(22px) bar is re-blurred on every
+     scrolled frame - the single biggest cause of scroll lag on phones. Solid-looking glass instead, same colours. */
+  .pm-nav, .pm-nav.scrolled { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(9, 12, 30, .93); }
+  .pm-nav.scrolled { background: rgba(11, 14, 33, .95); }
+  .aurora i { animation: none !important; will-change: auto; }
+  .cta-section::before { animation: none !important; }
+  .scroll-progress { box-shadow: none; }
+
+  /* no 3D page context / tilt on touch: no mouse, so it only costs */
+  .site-shell, .site-shell .tool-grid { perspective: none; }
+  .tilt { transform: none !important; will-change: auto; transform-style: flat; transition: border-color .3s, box-shadow .3s; }
+  .tilt::after { display: none; }
+  .site-shell .tool-card, .site-shell .phase-card { transform-style: flat; }
+  .tool-card-top, .tool-icon, .tool-card small, .tool-card h3, .feature-card b,
+  .site-shell .tool-icon, .site-shell .tool-card h3 { transform: none !important; }
+  .site-shell .tool-icon { animation: none; filter: none; }
+
+  /* sticky :hover after a tap must not start endless animations */
+  .site-shell .ra-card:hover::before, .tool-card:hover::before, .feature-card:hover::before { animation: none !important; }
+
+  /* lighter shadows */
+  .site-shell .ra-card, .ra-card { box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .08); }
+  .tool-card, .feature-card { box-shadow: 0 8px 24px rgba(0, 0, 0, .3); }
+  .platform i { box-shadow: 0 0 24px rgba(124, 92, 255, .35), inset 0 0 24px rgba(34, 211, 238, .18); }
+  .sat, .panel { box-shadow: 0 8px 18px rgba(0, 0, 0, .4); }
+  .face { box-shadow: inset 0 0 24px rgba(255, 255, 255, .14); }
+
+  /* cheaper page entrance (no 3D flip) */
+  .page { animation-name: pageInLite; }
+
+  /* skip rendering work for sections that are far below the screen */
+  .features-section, .cta-section, footer { content-visibility: auto; contain-intrinsic-size: auto 700px; }
+}
+/* V14: while a finger is scrolling, endless decorative animations rest (they resume exactly where they stopped) */
+@media (pointer: coarse), (max-width: 980px) {
+  html.is-scrolling .scene, html.is-scrolling .scene *, html.is-scrolling .marquee-track,
+  html.is-scrolling .cta-section::before, html.is-scrolling .spark, html.is-scrolling .status-dot,
+  html.is-scrolling .rotator-word, html.is-scrolling .grad { animation-play-state: paused !important; }
+}
+@keyframes pageInLite { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }

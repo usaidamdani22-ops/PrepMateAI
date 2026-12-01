@@ -1,0 +1,22 @@
+/* V12 - adaptive "lite" levels (added automatically on weak / busy devices by perf.js). Same look, lighter effects. */
+html.lite .particle-field, html.lite .noise, html.lite .spotlight { display: none !important; }
+html.lite .aurora i { animation: none !important; will-change: auto; }
+html.lite *, html.lite *::before, html.lite *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html.lite .navbar, html.lite .pm-nav { background: rgba(10, 13, 30, .92); }
+html.lite .site-shell .ra-card::before, html.lite .tool-card::before, html.lite .feature-card::before { display: none; }
+html.lite .site-shell .ra-button::after { display: none; animation: none; }
+html.lite .site-shell .tool-icon { animation: none; filter: none; }
+html.lite .score-ring, html.lite .score-ring svg, html.lite .site-shell .score-ring, html.lite .p-arc { filter: none !important; }
+html.lite .cta-section::before { animation: none !important; }
+html.lite .reveal { transform: none; transition: opacity .5s ease var(--d, 0ms); }
+html.lite .grad, html.lite .rotator-word { animation: none; }
+/* hero scene: the cube keeps turning, the rest rests */
+html.lite .scene .orbit, html.lite .scene .sat, html.lite .scene .panel, html.lite .scene .float-orb,
+html.lite .scene .platform i, html.lite .scene .glow-core, html.lite .scene .ring { animation-play-state: paused; }
+
+/* very slow devices */
+html.ultra .scene *, html.ultra .marquee-track { animation: none !important; }
+html.ultra .page, html.ultra .mi-question-card, html.ultra .mi-result-card, html.ultra .mi-results > * { animation-duration: .01ms !important; }
+html.ultra .site-shell .ra-card, html.ultra .tool-card, html.ultra .feature-card { box-shadow: 0 6px 16px rgba(0, 0, 0, .3); }
+html.ultra .hero h1 { text-shadow: none; }
+html.ultra .aurora i:nth-child(3) { display: none; }
